@@ -1,0 +1,29 @@
+###############################################
+# Production dependencies
+#
+# Install:  pip install -r requirements.txt
+# Purpose:  Minimal, runtime-only deps for FastAPI + Postgres
+# Versioning: Compatible ranges to ease upgrades
+###############################################
+
+# FastAPI web framework (built on Starlette, Pydantic v2)
+fastapi>=0.111.0,<1.0.0
+
+# ASGI server for running FastAPI (with uvloop, httptools extras)
+uvicorn[standard]>=0.30.0,<1.0.0
+
+# Data validation and settings
+pydantic>=2.7.0,<3.0.0                 # Data models and validation
+pydantic-settings>=2.3.0,<3.0.0         # Load settings from env/.env files
+python-dotenv>=1.0.1,<2.0.0             # Local dev: load variables from .env
+
+# HTTP client for calling external services (async-friendly)
+httpx>=0.27.0,<1.0.0
+
+# Faster JSON serialization for response encoding
+orjson>=3.10.0,<4.0.0
+
+# Database stack: SQLAlchemy ORM + async PostgreSQL driver + migrations
+sqlalchemy>=2.0.30,<3.0.0               # SQL toolkit/ORM with async support
+asyncpg>=0.29.0,<1.0.0                  # High-performance async Postgres driver
+alembic>=1.13.2,<2.0.0                  # Schema migrations for SQLAlchemy
